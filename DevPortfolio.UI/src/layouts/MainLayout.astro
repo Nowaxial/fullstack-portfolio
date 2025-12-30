@@ -1,0 +1,30 @@
+---
+import '@mantine/core/styles.css';
+import '../styles/global.css';
+import { ColorSchemeScript } from '@mantine/core';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Min professionella portfolio som .NET och Frontend-utvecklare." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="sv">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<ColorSchemeScript defaultColorScheme="dark" />
+		<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

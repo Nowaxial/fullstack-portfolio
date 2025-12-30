@@ -24,4 +24,13 @@ public class ProjectsController(AppDbContext context) : ControllerBase
         await context.SaveChangesAsync();
         return CreatedAtAction(nameof(GetProjects), new { id = project.Id }, project);
     }
+
+    // POST: api/projects/bulk
+    [HttpPost("bulk")]
+    public async Task<ActionResult<IEnumerable<Project>>> PostProjects(IEnumerable<Project> projects)
+    {
+        context.Projects.AddRange(projects);
+        await context.SaveChangesAsync();
+        return Ok(projects);
+    }
 }
