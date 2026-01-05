@@ -22,10 +22,10 @@ export default function ProfileCard() {
         >
             <Box
                 style={{
-                    width: 'min(280px, 100%)',
+                    width: 'min(300px, 100%)',
                     aspectRatio: '1/1',
                     borderRadius: '10px',
-                    backgroundImage: 'url("/images/profile.png")',
+                    backgroundImage: 'url("https://media.licdn.com/dms/image/v2/D4D03AQE-Hm1PRb5SpA/profile-displayphoto-scale_400_400/B4DZm4oWvpIgAg-/0/1759739211242?e=1768435200&v=beta&t=q0kT2UNSz8t1As6IBWKGJo35oMdUiTQRmu5h5fGYPJE")',
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     marginBottom: '1rem',
@@ -43,7 +43,7 @@ export default function ProfileCard() {
 
                 <Group gap="md" mb="1.5rem" grow>
                     <Button
-                        leftSection={<Phone size={20} />}
+                        leftSection={<Phone size={20} aria-label="Telefon" />}
                         size="xl"
                         radius="xs"
                         color="orange"
@@ -55,11 +55,18 @@ export default function ProfileCard() {
                     </Button>
 
                     <Button
-                        leftSection={<Copy size={20} />}
+                        leftSection={<Copy size={20} aria-label="Kopiera e-post" />}
                         variant="default"
                         size="xl"
                         radius="xs"
-                        style={{ height: '60px', fontWeight: 800, fontSize: '1.0rem', backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}
+                        style={{ 
+                            height: '60px', 
+                            fontWeight: 800, 
+                            fontSize: '1.0rem', 
+                            backgroundColor: 'var(--bg-card)', 
+                            border: '1px solid var(--border-color)',
+                            color: 'var(--text-primary)'
+                        }}
                         onClick={() => {
                             navigator.clipboard.writeText('example@example.com');
                         }}
@@ -69,17 +76,17 @@ export default function ProfileCard() {
                 </Group>
 
                 <Group gap="md" justify="center">
-                    <ActionIcon size="xl" variant="subtle" radius="md" style={{ width: '50px', height: '50px', backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
-                        <Facebook size={22} color="white" />
+                    <ActionIcon size="xl" variant="subtle" radius="md" style={{ width: '50px', height: '50px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
+                        <Facebook size={22} color="var(--text-primary)" aria-label="Facebook" />
                     </ActionIcon>
-                    <ActionIcon size="xl" variant="subtle" radius="md" style={{ width: '50px', height: '50px', backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
-                        <Github size={22} color="white" />
+                    <ActionIcon size="xl" variant="subtle" radius="md" style={{ width: '50px', height: '50px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
+                        <Github size={22} color="var(--text-primary)" aria-label="GitHub" />
                     </ActionIcon>
-                    <ActionIcon size="xl" variant="subtle" radius="md" style={{ width: '50px', height: '50px', backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
-                        <Youtube size={22} color="white" />
+                    <ActionIcon size="xl" variant="subtle" radius="md" style={{ width: '50px', height: '50px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
+                        <Youtube size={22} color="var(--text-primary)" aria-label="YouTube" />
                     </ActionIcon>
-                    <ActionIcon size="xl" variant="subtle" radius="md" style={{ width: '50px', height: '50px', backgroundColor: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
-                        <Linkedin size={22} color="white" />
+                    <ActionIcon size="xl" variant="subtle" radius="md" style={{ width: '50px', height: '50px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
+                        <Linkedin size={22} color="var(--text-primary)" aria-label="LinkedIn" />
                     </ActionIcon>
                 </Group>
             </Box>

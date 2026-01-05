@@ -1,7 +1,7 @@
 :root {
   /* Colors - Prussian Blue & Orange (Classic Palette) */
-  --accent-color: #fca311;
-  /* Vibrant Orange */
+  --accent-color: #e6930a;
+  /* Darker Orange */
   --prussian-blue: #14213d;
   --platinum: #e5e5e5;
 
@@ -30,14 +30,15 @@
 }
 
 [data-mantine-color-scheme="light"] {
-  --bg-color: #ffffff;
-  --bg-card: rgba(229, 229, 229, 0.5);
-  --bg-card-hover: rgba(229, 229, 229, 0.8);
+  --bg-color: #fafbfc;
+  --bg-card: rgba(255, 255, 255, 0.8);
+  --bg-card-hover: rgba(255, 255, 255, 0.95);
   --text-primary: #14213d;
-  --text-secondary: #4b5563;
-  --border-color: rgba(20, 33, 61, 0.1);
-  --blob-1: rgba(252, 163, 17, 0.05);
-  --blob-2: rgba(20, 33, 61, 0.05);
+  --text-secondary: #64748b;
+  --border-color: rgba(20, 33, 61, 0.12);
+  --blob-1: rgba(252, 163, 17, 0.08);
+  --blob-2: rgba(20, 33, 61, 0.06);
+  --accent-color: #b8750a;
 }
 
 * {
@@ -104,10 +105,47 @@ h4 {
   line-height: 1.05;
 }
 
+/* Link styling */
 a {
   color: inherit;
   text-decoration: none;
   transition: var(--transition-fast);
+}
+
+a:hover {
+  color: var(--accent-color);
+}
+
+/* Light theme specific fixes */
+[data-mantine-color-scheme="light"] {
+  --bg-color: #fafbfc;
+  --bg-card: rgba(255, 255, 255, 0.8);
+  --bg-card-hover: rgba(255, 255, 255, 0.95);
+  --text-primary: #14213d;
+  --text-secondary: #64748b;
+  --border-color: rgba(20, 33, 61, 0.12);
+  --blob-1: rgba(252, 163, 17, 0.08);
+  --blob-2: rgba(20, 33, 61, 0.06);
+  --accent-color: #b8750a;
+}
+
+/* Light theme button fixes */
+[data-mantine-color-scheme="light"] .mantine-Button-root[data-variant="default"] {
+  background-color: rgba(20, 33, 61, 0.05) !important;
+  border-color: rgba(20, 33, 61, 0.15) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-mantine-color-scheme="light"] .mantine-ActionIcon-root[data-variant="default"] {
+  background-color: rgba(20, 33, 61, 0.05) !important;
+  border-color: rgba(20, 33, 61, 0.15) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-mantine-color-scheme="light"] .mantine-ActionIcon-root[data-variant="subtle"] {
+  background-color: rgba(20, 33, 61, 0.05) !important;
+  border-color: rgba(20, 33, 61, 0.15) !important;
+  color: var(--text-primary) !important;
 }
 
 /* Bento Card Style */
@@ -125,6 +163,12 @@ a {
   transform: scale(1.02) translateY(-4px);
   background-color: var(--bg-card-hover);
   border-color: var(--accent-color) !important;
+  box-shadow: 
+    0 20px 40px rgba(20, 33, 61, 0.15), 
+    0 0 20px rgba(252, 163, 17, 0.1);
+}
+
+[data-mantine-color-scheme="dark"] .bf-card:hover {
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 20px rgba(252, 163, 17, 0.1);
 }
 

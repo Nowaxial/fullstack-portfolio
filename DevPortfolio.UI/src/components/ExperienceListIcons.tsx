@@ -49,7 +49,7 @@ export default function ExperienceListIcons() {
             className="bf-card"
             style={{
                 padding: '2rem',
-                height: 'auto',
+                height: '800px',
                 display: 'flex',
                 flexDirection: 'column',
                 overflow: 'hidden',
@@ -60,7 +60,7 @@ export default function ExperienceListIcons() {
                 <Title order={2} style={{ fontSize: '1.25rem', opacity: 0.8, textTransform: 'uppercase', letterSpacing: '1px' }}>
                     Arbetslivserfarenhet
                 </Title>
-                <Briefcase color="var(--accent-color)" size={20} />
+                <Briefcase color="var(--accent-color)" size={20} aria-label="Arbetslivserfarenhet" />
             </Group>
 
             <Box
@@ -93,7 +93,7 @@ export default function ExperienceListIcons() {
                     {[...experiences, ...experiences].map((exp, index) => (
                         <Box
                             key={`${exp.id}-${index}`}
-                            mb="1.5rem"
+                            mb="1rem"
                             style={{
                                 padding: '1rem',
                                 borderRadius: '12px',
@@ -104,6 +104,19 @@ export default function ExperienceListIcons() {
                             }}
                         >
                             <Group wrap="nowrap" align="center">
+                                {/* Duration Section - Left */}
+                                <Text
+                                    size="xs"
+                                    fw={600}
+                                    style={{
+                                        color: 'var(--accent-color)',
+                                        whiteSpace: 'nowrap',
+                                        flexShrink: 0
+                                    }}
+                                >
+                                    {exp.duration}
+                                </Text>
+
                                 {/* Icon Section */}
                                 <ThemeIcon
                                     size={48}
@@ -112,35 +125,17 @@ export default function ExperienceListIcons() {
                                     color="orange"
                                     style={{ flexShrink: 0 }}
                                 >
-                                    <Building2 size={24} />
+                                    <Building2 size={24} aria-label={`${exp.company} företagsikon`} />
                                 </ThemeIcon>
 
-                                {/* details Section */}
+                                {/* Details Section */}
                                 <Box style={{ flex: 1 }}>
-                                    <Group justify="space-between" align="flex-start" wrap="nowrap">
-                                        <Box>
-                                            <Text fw={700} size="md" style={{ color: '#fff', lineHeight: 1.2 }}>
-                                                {exp.company}
-                                            </Text>
-                                            <Text size="sm" style={{ color: 'var(--text-secondary)', marginTop: '2px' }}>
-                                                {exp.position}
-                                            </Text>
-                                        </Box>
-
-                                        <Text
-                                            size="xs"
-                                            fw={600}
-                                            style={{
-                                                color: 'var(--accent-color)',
-                                                whiteSpace: 'nowrap',
-                                                backgroundColor: 'rgba(252, 163, 17, 0.1)',
-                                                padding: '4px 8px',
-                                                borderRadius: '4px'
-                                            }}
-                                        >
-                                            {exp.duration}
-                                        </Text>
-                                    </Group>
+                                    <Text fw={700} size="md" style={{ color: 'var(--text-primary)', lineHeight: 1.2 }}>
+                                        {exp.company}
+                                    </Text>
+                                    <Text size="sm" style={{ color: 'var(--text-secondary)', marginTop: '2px' }}>
+                                        {exp.position}
+                                    </Text>
                                 </Box>
                             </Group>
                         </Box>

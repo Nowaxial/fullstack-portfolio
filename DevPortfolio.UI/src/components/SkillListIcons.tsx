@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Title, Text, SimpleGrid, Group, Stack, Tooltip } from '@mantine/core';
-import { Code2, Terminal } from 'lucide-react';
+import { Box, Title, Text, SimpleGrid, Group, Stack, Tooltip, useComputedColorScheme } from '@mantine/core';
+import { Code2 } from 'lucide-react';
+import {
+    siReact, siTypescript, siHtml5, siAstro, siGit, siGithub, siDocker, siMantine
+} from 'simple-icons';
 
 interface Skill {
     id: number;
@@ -9,49 +12,114 @@ interface Skill {
     proficiency: number;
 }
 
-// Mapping for DevIcons and Brand Colors
-// Keys should be lowercase for matching
-const skillMapping: Record<string, { icon: string, color: string }> = {
-    // Backend / .NET
+const createSimpleIcon = (icon: any) => ({ size = 32, color, className, style }: any) => (
+    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width={size} height={size} fill={color || `#${icon.hex}`} className={className} style={style}>
+        <path d={icon.path} />
+    </svg>
+);
+
+const skillMapping: Record<string, { icon?: string, component?: any, color: string }> = {
     'c#': { icon: 'devicon-csharp-plain', color: '#9B4F96' },
-    'csharp': { icon: 'devicon-csharp-plain', color: '#9B4F96' },
     '.net': { icon: 'devicon-dotnetcore-plain', color: '#512BD4' },
-    'dotnet': { icon: 'devicon-dotnetcore-plain', color: '#512BD4' },
-    'sql': { icon: 'devicon-microsoftsqlserver-plain', color: '#CC2927' }, // Catch-all for SQL
-    'entity': { icon: 'devicon-dotnetcore-plain', color: '#512BD4' },
+    '.net 10': { icon: 'devicon-dotnetcore-plain', color: '#512BD4' },
+    'asp.net core web api': { icon: 'devicon-dotnetcore-plain', color: '#512BD4' },
+    'asp.net': { icon: 'devicon-dotnetcore-plain', color: '#512BD4' },
+    'entity framework core': { icon: 'devicon-entityframeworkcore-plain', color: '#9370DB' },
+    'entity framework': { icon: 'devicon-entityframeworkcore-plain', color: '#68217A' },
+    'sql server': { icon: 'devicon-microsoftsqlserver-plain', color: '#CC2927' },
+    'postgresql': { icon: 'devicon-postgresql-plain', color: '#336791' },
+    'react': { component: createSimpleIcon(siReact), color: `#${siReact.hex}` },
+    'typescript': { component: createSimpleIcon(siTypescript), color: `#${siTypescript.hex}` },
+    'astro': { component: createSimpleIcon(siAstro), color: `#${siAstro.hex}` },
+    'mantine ui': { component: createSimpleIcon(siMantine), color: `#${siMantine.hex}` },
+    'mantine': { component: createSimpleIcon(siMantine), color: `#${siMantine.hex}` },
+    'html5': { component: createSimpleIcon(siHtml5), color: `#${siHtml5.hex}` },
+    'css3': { icon: 'devicon-css3-plain', color: '#1572B6' },
+    'css3 (modern)': { icon: 'devicon-css3-plain', color: '#1572B6' },
+    'modern': { icon: 'devicon-css3-plain', color: '#1572B6' },
+    'git': { component: createSimpleIcon(siGit), color: `#${siGit.hex}` },
+    'github': { component: createSimpleIcon(siGithub), color: '#ffffff' },
+    'docker': { component: createSimpleIcon(siDocker), color: `#${siDocker.hex}` },
     'azure': { icon: 'devicon-azure-plain', color: '#007FFF' },
-
-    // Frontend
-    'react': { icon: 'devicon-react-original', color: '#61DAFB' },
-    'redux': { icon: 'devicon-redux-original', color: '#764ABC' },
-    'next': { icon: 'devicon-nextjs-original', color: '#000000' },
-    'typescript': { icon: 'devicon-typescript-plain', color: '#3178C6' },
-    'ts': { icon: 'devicon-typescript-plain', color: '#3178C6' },
-    'javascript': { icon: 'devicon-javascript-plain', color: '#F7DF1E' },
-    'js': { icon: 'devicon-javascript-plain', color: '#F7DF1E' },
-    'html': { icon: 'devicon-html5-plain', color: '#E34F26' },
+    'devops': { icon: 'devicon-azure-plain', color: '#007FFF' },
+    'html': { component: createSimpleIcon(siHtml5), color: `#${siHtml5.hex}` },
     'css': { icon: 'devicon-css3-plain', color: '#1572B6' },
-    'sass': { icon: 'devicon-sass-original', color: '#CC6699' },
-    'tailwind': { icon: 'devicon-tailwindcss-plain', color: '#38B2AC' },
-    'bootstrap': { icon: 'devicon-bootstrap-plain', color: '#7952B3' },
-    'mantine': { icon: 'devicon-react-original', color: '#339AF0' },
-    'astro': { icon: 'devicon-astro-plain', color: '#FF5D01' },
-
-    // Tools
-    'git': { icon: 'devicon-git-plain', color: '#F05032' },
-    'github': { icon: 'devicon-github-original', color: '#181717' },
-    'docker': { icon: 'devicon-docker-plain', color: '#2496ED' },
-    'kubernetes': { icon: 'devicon-kubernetes-plain', color: '#326CE5' },
-    'k8s': { icon: 'devicon-kubernetes-plain', color: '#326CE5' },
-    'linux': { icon: 'devicon-linux-plain', color: '#FCC624' },
-    'powershell': { icon: 'devicon-powershell-plain', color: '#5391FE' },
-    'bash': { icon: 'devicon-bash-plain', color: '#4EAA25' },
-
-    // AI / Other
-    'python': { icon: 'devicon-python-plain', color: '#3776AB' },
-    'openai': { icon: 'devicon-openai-plain', color: '#412991' },
-    'figma': { icon: 'devicon-figma-plain', color: '#F24E1E' }
+    'web api': { icon: 'devicon-dot-net-plain', color: '#512BD4' },
+    'core': { icon: 'devicon-dot-net-plain', color: '#512BD4' }
 };
+
+const SkillIcon = ({ skillName, size = 32 }: { skillName: string, size?: number }) => {
+    const colorScheme = useComputedColorScheme('dark');
+    const normalizedName = skillName.toLowerCase().trim();
+    const mapping = skillMapping[normalizedName] || 
+        Object.entries(skillMapping).find(([key]) => normalizedName.includes(key))?.[1] ||
+        { icon: 'devicon-devicon-plain', color: '#e0e0e0' };
+
+    const { component: IconComponent, icon } = mapping;
+    let { color } = mapping;
+    
+    // Special case for GitHub icon - change to black in light mode
+    if (normalizedName === 'github' && colorScheme === 'light') {
+        color = '#000000';
+    }
+
+    return IconComponent ? (
+        <IconComponent size={size} color={color} className="skill-icon" style={{ transition: 'all 0.3s ease', opacity: 0.8 }} />
+    ) : (
+        <i className={`${icon} skill-icon`} style={{ fontSize: `${size}px`, color, transition: 'all 0.3s ease', opacity: 0.8 }} />
+    );
+};
+
+const ScrollingSkills = ({ skills, category, delay }: { skills: string[], category: string, delay: number }) => (
+    <Box style={{ position: 'relative', overflow: 'hidden', height: '70px' }}>
+        <Box
+            style={{
+                display: 'flex',
+                gap: '1rem',
+                animation: `scroll-${category.toLowerCase()} 20s linear infinite`,
+                animationDelay: `${delay}s`
+            }}
+        >
+            {Array.from({ length: Math.max(8, skills.length * 2) }, (_, i) => (
+                <Box key={`${category}-${skills[i % skills.length]}-${i}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '80px', height: '80px', flexShrink: 0 }}>
+                    <SkillIcon skillName={skills[i % skills.length]} />
+                </Box>
+            ))}
+        </Box>
+    </Box>
+);
+
+const StaticSkills = ({ categorySkills }: { categorySkills: Skill[] }) => (
+    <SimpleGrid cols={{ base: 4, sm: 5, md: 6 }} spacing="xs">
+        {categorySkills.flatMap(skill => 
+            skill.name.split('/').map(s => s.trim()).map((partName, index) => (
+                <Tooltip key={`${skill.id}-${index}`} label={`${partName} (${skill.proficiency}%)`} color="dark" withArrow>
+                    <Box
+                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px', aspectRatio: '1/1', transition: 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)', cursor: 'default' }}
+                        onMouseEnter={(e) => {
+                            e.currentTarget.style.transform = 'translateY(-5px) scale(1.2)';
+                            const iconEl = e.currentTarget.querySelector('.skill-icon') as HTMLElement;
+                            if (iconEl) {
+                                iconEl.style.filter = `drop-shadow(0 0 15px ${skillMapping[partName.toLowerCase()]?.color || '#e0e0e0'})`;
+                                iconEl.style.opacity = '1';
+                            }
+                        }}
+                        onMouseLeave={(e) => {
+                            e.currentTarget.style.transform = 'translateY(0) scale(1)';
+                            const iconEl = e.currentTarget.querySelector('.skill-icon') as HTMLElement;
+                            if (iconEl) {
+                                iconEl.style.filter = 'none';
+                                iconEl.style.opacity = '0.8';
+                            }
+                        }}
+                    >
+                        <SkillIcon skillName={partName} size={28} />
+                    </Box>
+                </Tooltip>
+            ))
+        )}
+    </SimpleGrid>
+);
 
 export default function SkillListIcons() {
     const [skills, setSkills] = useState<Skill[]>([]);
@@ -59,24 +127,11 @@ export default function SkillListIcons() {
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const res = await fetch('https://localhost:7181/api/skills');
-                if (!res.ok) throw new Error(`API Error: ${res.statusText}`);
-                const data = await res.json();
-                if (Array.isArray(data)) {
-                    setSkills(data);
-                } else {
-                    console.error("Skills data is not an array:", data);
-                }
-            } catch (err: any) {
-                console.error("Fetch skills error:", err);
-                setError(err.message || 'Kunde inte hämta data');
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchData();
+        fetch('https://localhost:7181/api/skills')
+            .then(res => res.ok ? res.json() : Promise.reject(`API Error: ${res.statusText}`))
+            .then(data => Array.isArray(data) ? setSkills(data) : console.error("Skills data is not an array:", data))
+            .catch(err => setError(err.message || 'Kunde inte hämta data'))
+            .finally(() => setLoading(false));
     }, []);
 
     if (loading) return <Box className="bf-card" p="xl"><Text>Laddar färdigheter...</Text></Box>;
@@ -85,93 +140,49 @@ export default function SkillListIcons() {
 
     const categories = Array.from(new Set(skills.map(s => s.category)));
 
-    const getSkillStyle = (skillName: string) => {
-        const normalizedName = skillName.toLowerCase().trim();
-
-        // 1. Exact match attempt
-        if (skillMapping[normalizedName]) {
-            return skillMapping[normalizedName];
-        }
-
-        // 2. Fuzzy match: Check if skillName contains any key (prioritize longer keys)
-        // e.g. "React JS" contains "react"
-        const keys = Object.keys(skillMapping).sort((a, b) => b.length - a.length);
-        const match = keys.find(key => normalizedName.includes(key));
-
-        if (match) {
-            return skillMapping[match];
-        }
-
-        // 3. Fallback
-        return { icon: 'devicon-devicon-plain', color: '#e0e0e0' };
-    };
-
     return (
-        <Box
-            className="bf-card"
-            style={{
-                padding: '2rem',
-                height: '100%',
-                display: 'flex',
-                flexDirection: 'column'
-            }}
-        >
-            <Group mb="2rem" justify="space-between" align="center">
-                <Title order={2} style={{ fontSize: '1.25rem', opacity: 0.8, textTransform: 'uppercase', letterSpacing: '1px' }}>
-                    Expertis
-                </Title>
-                <Code2 color="var(--accent-color)" size={20} />
+        <Box className="bf-card" style={{ padding: '1rem', height: '800px', display: 'flex', flexDirection: 'column' }}>
+            <Group mb="1rem" justify="space-between" align="center">
+                <Title order={2} style={{ fontSize: '1.25rem', opacity: 0.8, textTransform: 'uppercase', letterSpacing: '1px' }}>Skills</Title>
+                <Code2 color="var(--accent-color)" size={20} aria-label="Färdigheter" />
             </Group>
 
-            <Stack gap="2.5rem">
-                {categories.map(cat => (
-                    <Box key={cat}>
-                        <Text fw={700} mb="lg" size="xs" style={{ letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--accent-color)', opacity: 0.9 }}>
-                            {cat}
-                        </Text>
-                        <SimpleGrid cols={{ base: 3, sm: 4, md: 4 }} spacing="lg">
-                            {skills.filter(s => s.category === cat).map(skill => {
-                                const { icon, color } = getSkillStyle(skill.name);
+            <Box style={{ flex: 1, overflow: 'hidden' }}>
+                <Stack gap="0.5rem">
+                {categories.map((cat, categoryIndex) => {
+                    const categorySkills = skills.filter(s => s.category === cat);
+                    const skillParts = categorySkills.flatMap(skill => skill.name.split('/').map(s => s.trim()));
+                    const shouldScroll = skillParts.length > 4;
 
-                                return (
-                                    <Tooltip key={skill.id} label={`${skill.name} (${skill.proficiency}%)`} color="dark" withArrow>
-                                        <Box
-                                            style={{
-                                                display: 'flex',
-                                                flexDirection: 'column',
-                                                alignItems: 'center',
-                                                justifyContent: 'center',
-                                                padding: '16px',
-                                                borderRadius: '16px',
-                                                backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                                                border: '1px solid var(--border-color)',
-                                                aspectRatio: '1/1',
-                                                transition: 'all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-                                                cursor: 'default'
-                                            }}
-                                            onMouseEnter={(e) => {
-                                                e.currentTarget.style.backgroundColor = `${color}15`; // 15 = hex opacity (~8%)
-                                                e.currentTarget.style.borderColor = color;
-                                                e.currentTarget.style.transform = 'translateY(-5px) scale(1.05)';
-                                                e.currentTarget.style.boxShadow = `0 10px 20px -5px ${color}40`;
-                                            }}
-                                            onMouseLeave={(e) => {
-                                                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.03)';
-                                                e.currentTarget.style.borderColor = 'var(--border-color)';
-                                                e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                                                e.currentTarget.style.boxShadow = 'none';
-                                            }}
-                                        >
-                                            <i className={icon} style={{ fontSize: '2.5rem', color: color, marginBottom: '8px' }}></i>
-                                            <Text size="xs" fw={600} style={{ textAlign: 'center', lineHeight: 1.2 }}>{skill.name}</Text>
-                                        </Box>
-                                    </Tooltip>
-                                );
-                            })}
-                        </SimpleGrid>
-                    </Box>
-                ))}
-            </Stack>
+                    return (
+                        <Box key={cat}>
+                            <Text fw={700} mb="xs" size="xs" style={{ letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--accent-color)', opacity: 0.9 }}>
+                                {cat}
+                            </Text>
+                            {shouldScroll ? 
+                                <ScrollingSkills skills={skillParts} category={cat} delay={categoryIndex * 2} /> : 
+                                <StaticSkills categorySkills={categorySkills} />
+                            }
+                        </Box>
+                    );
+                })}
+                </Stack>
+            </Box>
+
+            <style>{`
+                @keyframes scroll-backend {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(calc(-80px * ${skills.filter(s => s.category === 'Backend').flatMap(skill => skill.name.split('/')).length} - 1rem * ${skills.filter(s => s.category === 'Backend').flatMap(skill => skill.name.split('/')).length})); }
+                }
+                @keyframes scroll-frontend {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(calc(-80px * ${skills.filter(s => s.category === 'Frontend').flatMap(skill => skill.name.split('/')).length} - 1rem * ${skills.filter(s => s.category === 'Frontend').flatMap(skill => skill.name.split('/')).length})); }
+                }
+                @keyframes scroll-tools {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(calc(-80px * ${skills.filter(s => s.category === 'Tools').flatMap(skill => skill.name.split('/')).length} - 1rem * ${skills.filter(s => s.category === 'Tools').flatMap(skill => skill.name.split('/')).length})); }
+                }
+            `}</style>
         </Box>
     );
 }

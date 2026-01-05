@@ -19,7 +19,7 @@ export default function ContactContent() {
                         <Stack gap="xl">
                             <Box>
                                 <Group gap="md" mb="xs">
-                                    <Box style={{ color: 'var(--accent-color)' }}><Mail size={24} /></Box>
+                                    <Box style={{ color: 'var(--accent-color)' }}><Mail size={24} aria-label="E-post" /></Box>
                                     <Text fw={700} size="lg">Email</Text>
                                 </Group>
                                 <Text c="dimmed">example@example.com</Text>
@@ -27,7 +27,7 @@ export default function ContactContent() {
 
                             <Box>
                                 <Group gap="md" mb="xs">
-                                    <Box style={{ color: 'var(--accent-color)' }}><Phone size={24} /></Box>
+                                    <Box style={{ color: 'var(--accent-color)' }}><Phone size={24} aria-label="Telefon" /></Box>
                                     <Text fw={700} size="lg">Phone</Text>
                                 </Group>
                                 <Text c="dimmed">+46 123 456 789</Text>
@@ -35,7 +35,7 @@ export default function ContactContent() {
 
                             <Box>
                                 <Group gap="md" mb="xs">
-                                    <Box style={{ color: 'var(--accent-color)' }}><MapPin size={24} /></Box>
+                                    <Box style={{ color: 'var(--accent-color)' }}><MapPin size={24} aria-label="Plats" /></Box>
                                     <Text fw={700} size="lg">Location</Text>
                                 </Group>
                                 <Text c="dimmed">Stockholm, Sweden</Text>
@@ -72,7 +72,7 @@ export default function ContactContent() {
                                     size="lg"
                                     radius="xl"
                                     color="orange"
-                                    rightSection={<Send size={18} />}
+                                    rightSection={<Send size={18} aria-label="Skicka meddelande" />}
                                     style={{ color: '#14213D', fontWeight: 800 }}
                                 >
                                     Send Message

@@ -24,10 +24,10 @@ export default function Navbar() {
     };
 
     const navLinks = [
-        { label: t.nav.home, href: '/', icon: <Home size={22} /> },
-        { label: t.nav.about, href: '/about', icon: <Info size={22} /> },
-        { label: t.nav.projects, href: '/projects', icon: <Code2 size={22} /> },
-        { label: t.nav.contact, href: '/contact', icon: <Mail size={22} /> },
+        { label: t.nav.home, href: '/', icon: <Home size={22} aria-label="Hem" /> },
+        { label: t.nav.about, href: '/about', icon: <Info size={22} aria-label="Om mig" /> },
+        { label: t.nav.projects, href: '/projects', icon: <Code2 size={22} aria-label="Projekt" /> },
+        { label: t.nav.contact, href: '/contact', icon: <Mail size={22} aria-label="Kontakt" /> },
     ];
 
     const isScrolled = scroll.y > 10;
@@ -47,7 +47,7 @@ export default function Navbar() {
                 backdropFilter: isScrolled ? 'blur(12px)' : 'none',
                 borderBottom: isScrolled ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid transparent',
                 transition: 'all 0.3s ease',
-                padding: '1rem 0'
+                padding: '1rem 0',
             }}
         >
             <Container size="xl" style={{ maxWidth: '1340px' }}>
@@ -78,12 +78,11 @@ export default function Navbar() {
 
                     {/* Desktop Navigation */}
                     <Group gap="2.5rem" visibleFrom="md" style={{
-                        backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                        backgroundColor: 'var(--bg-card)',
                         padding: '0.5rem 2rem',
                         borderRadius: '100px',
-                        border: '1px solid rgba(255, 255, 255, 0.05)',
+                        border: '1px solid var(--border-color)',
                         backdropFilter: 'blur(10px)'
-
                     }}>
                         {navLinks.map((link) => {
                             const isActive = activeSection === link.href;
@@ -135,7 +134,7 @@ export default function Navbar() {
                                 <Button
                                     variant="subtle"
                                     size="sm"
-                                    leftSection={<Languages size={18} />}
+                                    leftSection={<Languages size={18} aria-label="Språk" />}
                                     styles={{ root: { color: 'var(--text-primary)' } }}
                                 >
                                     {language === 'sv' ? 'Sv' : 'En'}
@@ -145,14 +144,14 @@ export default function Navbar() {
                             <Menu.Dropdown>
                                 <Menu.Item
                                     leftSection={<span style={{ fontSize: '1.2rem' }}>🇸🇪</span>}
-                                    rightSection={language === 'sv' && <Check size={14} />}
+                                    rightSection={language === 'sv' && <Check size={14} aria-label="Valt språk" />}
                                     onClick={() => setLanguage('sv')}
                                 >
                                     Svenska
                                 </Menu.Item>
                                 <Menu.Item
                                     leftSection={<span style={{ fontSize: '1.2rem' }}>🇬🇧</span>}
-                                    rightSection={language === 'en' && <Check size={14} />}
+                                    rightSection={language === 'en' && <Check size={14} aria-label="Valt språk" />}
                                     onClick={() => setLanguage('en')}
                                 >
                                     English
@@ -167,12 +166,12 @@ export default function Navbar() {
                             onClick={toggleColorScheme}
                             aria-label="Toggle color scheme"
                             style={{
-                                backgroundColor: 'transparent',
-                                border: '1px solid rgba(255, 255, 255, 0.1)',
+                                backgroundColor: 'var(--bg-card)',
+                                border: '1px solid var(--border-color)',
                                 color: 'var(--text-primary)'
                             }}
                         >
-                            {computedColorScheme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+                            {computedColorScheme === 'dark' ? <Sun size={20} aria-label="Ljust tema" /> : <Moon size={20} aria-label="Mörkt tema" />}
                         </ActionIcon>
 
                         <Burger opened={opened} onClick={toggle} hiddenFrom="md" size="sm" />

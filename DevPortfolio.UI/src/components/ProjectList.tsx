@@ -83,18 +83,20 @@ export default function ProjectList() {
                             >
                                 <ActionIcon
                                     component="a"
-                                    href={project.liveUrl || project.githubUrl}
+                                    href={project.liveUrl || project.githubUrl || '#'}
                                     target="_blank"
                                     size="lg"
                                     variant="filled"
                                     color="orange"
                                     radius="xl"
+                                    aria-label={`Öppna projekt ${project.title}`}
                                     style={{
                                         color: '#14213D',
-                                        boxShadow: '0 4px 12px rgba(0,0,0,0.2)'
+                                        boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
+                                        display: (project.liveUrl || project.githubUrl) ? 'flex' : 'none'
                                     }}
                                 >
-                                    <ArrowUpRight size={22} strokeWidth={2.5} />
+                                    <ArrowUpRight size={22} strokeWidth={2.5} aria-label="Öppna projekt" />
                                 </ActionIcon>
                             </Box>
 

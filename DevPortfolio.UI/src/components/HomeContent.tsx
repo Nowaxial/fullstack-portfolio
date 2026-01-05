@@ -4,13 +4,14 @@ import { ArrowUpRight } from 'lucide-react';
 import ExperienceListIcons from './ExperienceListIcons';
 import SkillListIcons from './SkillListIcons';
 import ProjectList from './ProjectList';
+import LinkedInRecommendations from './LinkedInRecommendations';
 
 export default function HomeContent() {
     return (
         <>
             {/* MIDDLE COLUMN: Experience & Skills */}
             <Grid.Col span={{ base: 12, md: 6, lg: 4 }}>
-                <Stack gap={32} style={{ height: '100%' }}>
+                <Stack gap={32} style={{ height: '800px' }}>
                     <ExperienceListIcons />
                     <SkillListIcons />
                 </Stack>
@@ -37,9 +38,9 @@ export default function HomeContent() {
                             href="/projects"
                             variant="subtle"
                             color="gray"
-                            radius="xl"
+                            radius="s"
                             size="sm"
-                            rightSection={<ArrowUpRight size={16} />}
+                            rightSection={<ArrowUpRight size={16} aria-label="Visa alla projekt" />}
                         >
                             View All
                         </Button>
@@ -49,6 +50,11 @@ export default function HomeContent() {
                         <ProjectList />
                     </Box>
                 </Box>
+            </Grid.Col>
+
+            {/* BOTTOM ROW: LinkedIn Recommendations */}
+            <Grid.Col span={12}>
+                <LinkedInRecommendations />
             </Grid.Col>
         </>
     );
