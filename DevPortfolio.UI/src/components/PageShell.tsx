@@ -23,7 +23,7 @@ export default function PageShell({ children }: PageShellProps) {
             <MantineProvider theme={theme} defaultColorScheme="dark">
                 <Navbar />
 
-                <Box style={{ paddingTop: '80px' }}></Box>
+                <Box style={{ paddingTop: '120px', marginBottom: '40px' }}></Box>
 
                 <main style={{ maxWidth: '1340px', margin: '0 auto', padding: '0 1.5rem 4rem' }}>
                     <Grid gutter={32} align="stretch">

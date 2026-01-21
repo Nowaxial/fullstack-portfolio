@@ -50,18 +50,19 @@ export default function ProjectList() {
             <Stack gap="xl">
                 {projects.map((project) => (
                     <Card key={project.id} padding={0} radius="lg"
-                        className="bf-card"
+                        className="bf-card project-card"
                         style={{
                             overflow: 'hidden',
                             border: 'none',
-                            backgroundColor: 'transparent'
+                            backgroundColor: 'transparent',
+                            cursor: 'pointer'
                         }}
                     >
                         {/* Project Preview Image with Overlay */}
                         <Box
                             style={{
                                 width: '100%',
-                                aspectRatio: '4/3',
+                                aspectRatio: '16/10',
                                 borderRadius: 'var(--border-radius)',
                                 backgroundColor: 'rgba(255, 255, 255, 0.03)',
                                 backgroundImage: `url(${project.previewImage || '/images/project-placeholder.png'})`,
@@ -69,8 +70,10 @@ export default function ProjectList() {
                                 backgroundPosition: 'center',
                                 position: 'relative',
                                 overflow: 'hidden',
-                                border: '1px solid var(--border-color)'
+                                border: '1px solid var(--border-color)',
+                                transition: 'transform 0.5s ease'
                             }}
+                            className="project-image-container"
                         >
                             {/* External Link Overlay (Top Right) */}
                             <Box
@@ -85,72 +88,94 @@ export default function ProjectList() {
                                     component="a"
                                     href={project.liveUrl || project.githubUrl || '#'}
                                     target="_blank"
-                                    size="lg"
+                                    size="xl"
                                     variant="filled"
                                     color="orange"
                                     radius="xl"
                                     aria-label={`Öppna projekt ${project.title}`}
+                                    className="project-action-button"
                                     style={{
                                         color: '#14213D',
-                                        boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
-                                        display: (project.liveUrl || project.githubUrl) ? 'flex' : 'none'
+                                        boxShadow: '0 8px 16px rgba(0,0,0,0.3)',
+                                        display: (project.liveUrl || project.githubUrl) ? 'flex' : 'none',
+                                        transition: 'all 0.3s ease'
                                     }}
                                 >
-                                    <ArrowUpRight size={22} strokeWidth={2.5} aria-label="Öppna projekt" />
+                                    <ArrowUpRight size={24} strokeWidth={2.5} />
                                 </ActionIcon>
                             </Box>
 
-                            {/* Info Overlay (Bottom Left) */}
-                            <Box
-                                style={{
-                                    position: 'absolute',
-                                    bottom: '1.5rem',
-                                    left: '1.5rem',
-                                    zIndex: 2
-                                }}
-                            >
-                                <Stack gap={8}>
-                                    <Badge
-                                        variant="filled"
-                                        color="orange"
-                                        size="lg"
-                                        radius="md"
-                                        style={{
-                                            fontWeight: 800,
-                                            textTransform: 'uppercase',
-                                            color: '#14213D',
-                                            height: '32px'
-                                        }}
-                                    >
-                                        {project.techStack.split(',')[0].trim()}
-                                    </Badge>
-                                    <Title order={3} style={{
-                                        fontSize: '1.5rem',
-                                        color: 'white',
-                                        textShadow: '0 2px 4px rgba(0,0,0,0.5)',
-                                        fontWeight: 800
-                                    }}>
-                                        {project.title}
-                                    </Title>
-                                </Stack>
-                            </Box>
-
-                            {/* Dark gradient overlay for text readability */}
+                            {/* Info Overlay (Bottom) */}
                             <Box
                                 style={{
                                     position: 'absolute',
                                     bottom: 0,
                                     left: 0,
                                     right: 0,
-                                    height: '50%',
-                                    background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)',
-                                    pointerEvents: 'none'
+                                    padding: '2rem',
+                                    zIndex: 2,
+                                    background: 'linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, transparent 100%)',
+                                    transition: 'background 0.3s ease'
                                 }}
-                            />
+                                className="project-info-overlay"
+                            >
+                                <Stack gap="xs">
+                                    <Group gap={8}>
+                                        {project.techStack.split(',').map((tech, idx) => (
+                                            <Badge
+                                                key={idx}
+                                                variant="filled"
+                                                color="rgba(255, 255, 255, 0.15)"
+                                                size="sm"
+                                                radius="sm"
+                                                style={{
+                                                    fontWeight: 700,
+                                                    textTransform: 'uppercase',
+                                                    color: 'white',
+                                                    backdropFilter: 'blur(4px)',
+                                                    border: '1px solid rgba(255,255,255,0.1)'
+                                                }}
+                                            >
+                                                {tech.trim()}
+                                            </Badge>
+                                        ))}
+                                    </Group>
+                                    <Title order={3} style={{
+                                        fontSize: '1.75rem',
+                                        color: 'white',
+                                        fontWeight: 800,
+                                        letterSpacing: '-0.5px'
+                                    }}>
+                                        {project.title}
+                                    </Title>
+                                    <Text size="sm" c="gray.3" lineClamp={2} style={{ maxWidth: '90%' }}>
+                                        {project.description}
+                                    </Text>
+                                </Stack>
+                            </Box>
                         </Box>
                     </Card>
                 ))}
             </Stack>
+
+            <style>{`
+                .project-card {
+                    transition: var(--transition-normal);
+                }
+                .project-card:hover {
+                    transform: translateY(-8px) scale(1.01);
+                }
+                .project-card:hover .project-image-container {
+                    border-color: var(--accent-color) !important;
+                }
+                .project-card:hover .project-action-button {
+                    transform: rotate(45deg) scale(1.1);
+                    background-color: white !important;
+                }
+                .project-card:hover .project-info-overlay {
+                    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 70%, transparent 100%);
+                }
+            `}</style>
 
             {projects.length === 0 && !error && (
                 <Box className="bf-card" style={{ padding: '3rem', textAlign: 'center' }}>

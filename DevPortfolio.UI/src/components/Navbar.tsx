@@ -39,15 +39,21 @@ export default function Navbar() {
             component="nav"
             style={{
                 position: 'fixed',
-                top: 0,
-                left: 0,
-                right: 0,
+                top: !isMobile ? '1rem' : 0,
+                left: !isMobile ? '50%' : 0,
+                right: !isMobile ? 'auto' : 0,
+                transform: !isMobile ? 'translateX(-50%)' : 'none',
+                width: !isMobile ? 'min(95%, 1340px)' : '100%',
+                maxWidth: '100%',
                 zIndex: 1000,
-                backgroundColor: isScrolled ? 'rgba(10, 10, 10, 0.8)' : 'transparent',
-                backdropFilter: isScrolled ? 'blur(12px)' : 'none',
-                borderBottom: isScrolled ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid transparent',
+                backgroundColor: isScrolled ? 'rgba(20, 33, 61, 0.5)' : 'transparent',
+                backdropFilter: isScrolled ? 'blur(16px)' : 'none',
+                border: (isScrolled && !isMobile) ? '1px solid var(--border-color)' : 'none',
+                borderBottom: (isScrolled && isMobile) ? '1px solid rgba(255, 255, 255, 0.1)' : 'none',
+                borderRadius: !isMobile ? 'var(--border-radius)' : 0,
                 transition: 'all 0.3s ease',
                 padding: '1rem 0',
+                boxShadow: (isScrolled && !isMobile) ? '0 10px 30px rgba(0,0,0,0.2)' : 'none',
             }}
         >
             <Container size="xl" style={{ maxWidth: '1340px' }}>
@@ -69,19 +75,18 @@ export default function Navbar() {
                                 boxShadow: '0 4px 12px rgba(255, 107, 0, 0.3)'
                             }}
                         >
-                            N
+                            MT
                         </Box>
                         <Text fw={800} size="xl" style={{ letterSpacing: '-0.5px' }}>
-                            Nowaxial
+                            Maria Toledo
                         </Text>
                     </Group>
 
                     {/* Desktop Navigation */}
                     <Group gap="2.5rem" visibleFrom="md" style={{
-                        backgroundColor: 'var(--bg-card)',
+                        
                         padding: '0.5rem 2rem',
-                        borderRadius: '100px',
-                        border: '1px solid var(--border-color)',
+                        
                         backdropFilter: 'blur(10px)'
                     }}>
                         {navLinks.map((link) => {

@@ -7,7 +7,7 @@ export const translations = {
             contact: 'Kontakt'
         },
         profile: {
-            title: 'Nowaxial',
+            title: 'Maria Toledo',
             role: 'Systemutvecklare',
             bio: 'Lösningsorienterad Systemutvecklare med spetskompetens inom C#, .NET och Azure. Jag brinner för teknik, AI och att bygga moderna applikationer med fokus på användaren.',
             cta_call: 'Boka Samtal',
@@ -29,7 +29,7 @@ export const translations = {
             contact: 'Contact'
         },
         profile: {
-            title: 'Nowaxial',
+            title: 'Maria  Toledo',
             role: 'Software Developer',
             bio: 'Solution-oriented Software Developer with expertise in C#, .NET, and Azure. I am passionate about technology, AI, and building modern user-centric applications.',
             cta_call: 'Book a Call',

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Title, Text, Button, Group, Box, ActionIcon } from '@mantine/core';
-import { Facebook, Github, Youtube, Linkedin, Phone, Copy } from 'lucide-react';
+import { Github, Linkedin, Phone, Copy, FileUser } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function ProfileCard() {
@@ -25,7 +25,7 @@ export default function ProfileCard() {
                     width: 'min(300px, 100%)',
                     aspectRatio: '1/1',
                     borderRadius: '10px',
-                    backgroundImage: 'url("https://media.licdn.com/dms/image/v2/D4D03AQE-Hm1PRb5SpA/profile-displayphoto-scale_400_400/B4DZm4oWvpIgAg-/0/1759739211242?e=1768435200&v=beta&t=q0kT2UNSz8t1As6IBWKGJo35oMdUiTQRmu5h5fGYPJE")',
+                    backgroundImage: 'url("https://media.licdn.com/dms/image/v2/D4D03AQE-Hm1PRb5SpA/profile-displayphoto-scale_400_400/B4DZm4oWvpIgAg-/0/1759739211242?e=1770249600&v=beta&t=Mu8ugvMLCbNHZjWtWhDMNkS1zefOvVRVhQDgxE6_uLo")',
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     marginBottom: '1rem',
@@ -59,16 +59,16 @@ export default function ProfileCard() {
                         variant="default"
                         size="xl"
                         radius="xs"
-                        style={{ 
-                            height: '60px', 
-                            fontWeight: 800, 
-                            fontSize: '1.0rem', 
-                            backgroundColor: 'var(--bg-card)', 
+                        style={{
+                            height: '60px',
+                            fontWeight: 800,
+                            fontSize: '1.0rem',
+                            backgroundColor: 'var(--bg-card)',
                             border: '1px solid var(--border-color)',
                             color: 'var(--text-primary)'
                         }}
                         onClick={() => {
-                            navigator.clipboard.writeText('example@example.com');
+                            navigator.clipboard.writeText('maria.toledo.silva@outlook.com');
                         }}
                     >
                         {t.profile.cta_email}
@@ -76,17 +76,43 @@ export default function ProfileCard() {
                 </Group>
 
                 <Group gap="md" justify="center">
-                    <ActionIcon size="xl" variant="subtle" radius="md" style={{ width: '50px', height: '50px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
-                        <Facebook size={22} color="var(--text-primary)" aria-label="Facebook" />
+                    <ActionIcon
+                        component="a"
+                        href="https://github.com/Nowaxial"
+                        target="_blank"
+                        size="xl"
+                        variant="subtle"
+                        radius="md"
+                        style={{ width: '50px', height: '50px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}
+                        aria-label="GitHub"
+                    >
+                        <Github size={22} color="var(--text-primary)" />
                     </ActionIcon>
-                    <ActionIcon size="xl" variant="subtle" radius="md" style={{ width: '50px', height: '50px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
-                        <Github size={22} color="var(--text-primary)" aria-label="GitHub" />
+
+                    <ActionIcon
+                        component="a"
+                        href="https://www.linkedin.com/in/mariatoledosilva/"
+                        target="_blank"
+                        size="xl"
+                        variant="subtle"
+                        radius="md"
+                        style={{ width: '50px', height: '50px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}
+                        aria-label="LinkedIn"
+                    >
+                        <Linkedin size={22} color="var(--text-primary)" />
                     </ActionIcon>
-                    <ActionIcon size="xl" variant="subtle" radius="md" style={{ width: '50px', height: '50px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
-                        <Youtube size={22} color="var(--text-primary)" aria-label="YouTube" />
-                    </ActionIcon>
-                    <ActionIcon size="xl" variant="subtle" radius="md" style={{ width: '50px', height: '50px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
-                        <Linkedin size={22} color="var(--text-primary)" aria-label="LinkedIn" />
+
+                    <ActionIcon
+                        component="a"
+                        href="/cv.pdf"
+                        target="_blank"
+                        size="xl"
+                        variant="subtle"
+                        radius="md"
+                        style={{ width: '50px', height: '50px', backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}
+                        aria-label="Mitt CV"
+                    >
+                        <FileUser size={22} color="var(--text-primary)" />
                     </ActionIcon>
                 </Group>
             </Box>

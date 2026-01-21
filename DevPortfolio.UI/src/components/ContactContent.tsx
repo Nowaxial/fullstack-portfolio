@@ -22,7 +22,7 @@ export default function ContactContent() {
                                     <Box style={{ color: 'var(--accent-color)' }}><Mail size={24} aria-label="E-post" /></Box>
                                     <Text fw={700} size="lg">Email</Text>
                                 </Group>
-                                <Text c="dimmed">example@example.com</Text>
+                                <Text c="dimmed">maria.toledo.silva@outlook.com</Text>
                             </Box>
 
                             <Box>
@@ -30,7 +30,7 @@ export default function ContactContent() {
                                     <Box style={{ color: 'var(--accent-color)' }}><Phone size={24} aria-label="Telefon" /></Box>
                                     <Text fw={700} size="lg">Phone</Text>
                                 </Group>
-                                <Text c="dimmed">+46 123 456 789</Text>
+                                <Text c="dimmed">+46762769172</Text>
                             </Box>
 
                             <Box>
@@ -38,7 +38,7 @@ export default function ContactContent() {
                                     <Box style={{ color: 'var(--accent-color)' }}><MapPin size={24} aria-label="Plats" /></Box>
                                     <Text fw={700} size="lg">Location</Text>
                                 </Group>
-                                <Text c="dimmed">Stockholm, Sweden</Text>
+                                <Text c="dimmed">Göteborg, Sweden</Text>
                             </Box>
                         </Stack>
                     </Grid.Col>
@@ -70,7 +70,7 @@ export default function ContactContent() {
                                 />
                                 <Button
                                     size="lg"
-                                    radius="xl"
+                                    radius="10px"
                                     color="orange"
                                     rightSection={<Send size={18} aria-label="Skicka meddelande" />}
                                     style={{ color: '#14213D', fontWeight: 800 }}

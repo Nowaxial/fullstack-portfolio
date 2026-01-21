@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Box, Title, Text, SimpleGrid, Group, Stack, Tooltip, useComputedColorScheme } from '@mantine/core';
 import { Code2 } from 'lucide-react';
 import {
@@ -9,7 +9,7 @@ interface Skill {
     id: number;
     name: string;
     category: string;
-    proficiency: number;
+
 }
 
 const createSimpleIcon = (icon: any) => ({ size = 32, color, className, style }: any) => (
@@ -51,13 +51,13 @@ const skillMapping: Record<string, { icon?: string, component?: any, color: stri
 const SkillIcon = ({ skillName, size = 32 }: { skillName: string, size?: number }) => {
     const colorScheme = useComputedColorScheme('dark');
     const normalizedName = skillName.toLowerCase().trim();
-    const mapping = skillMapping[normalizedName] || 
+    const mapping = skillMapping[normalizedName] ||
         Object.entries(skillMapping).find(([key]) => normalizedName.includes(key))?.[1] ||
         { icon: 'devicon-devicon-plain', color: '#e0e0e0' };
 
     const { component: IconComponent, icon } = mapping;
     let { color } = mapping;
-    
+
     // Special case for GitHub icon - change to black in light mode
     if (normalizedName === 'github' && colorScheme === 'light') {
         color = '#000000';
@@ -70,7 +70,7 @@ const SkillIcon = ({ skillName, size = 32 }: { skillName: string, size?: number 
     );
 };
 
-const ScrollingSkills = ({ skills, category, delay }: { skills: string[], category: string, delay: number }) => (
+const ScrollingSkills = ({ skills, category, delay }: { skills: { name: string }[], category: string, delay: number }) => (
     <Box style={{ position: 'relative', overflow: 'hidden', height: '70px' }}>
         <Box
             style={{
@@ -80,20 +80,25 @@ const ScrollingSkills = ({ skills, category, delay }: { skills: string[], catego
                 animationDelay: `${delay}s`
             }}
         >
-            {Array.from({ length: Math.max(8, skills.length * 2) }, (_, i) => (
-                <Box key={`${category}-${skills[i % skills.length]}-${i}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '80px', height: '80px', flexShrink: 0 }}>
-                    <SkillIcon skillName={skills[i % skills.length]} />
-                </Box>
-            ))}
+            {Array.from({ length: Math.max(8, skills.length * 2) }, (_, i) => {
+                const skill = skills[i % skills.length];
+                return (
+                    <Tooltip key={`${category}-${skill.name}-${i}`} label={skill.name} color="dark" withArrow>
+                        <Box style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '80px', height: '80px', flexShrink: 0 }}>
+                            <SkillIcon skillName={skill.name} />
+                        </Box>
+                    </Tooltip>
+                );
+            })}
         </Box>
     </Box>
 );
 
 const StaticSkills = ({ categorySkills }: { categorySkills: Skill[] }) => (
     <SimpleGrid cols={{ base: 4, sm: 5, md: 6 }} spacing="xs">
-        {categorySkills.flatMap(skill => 
+        {categorySkills.flatMap(skill =>
             skill.name.split('/').map(s => s.trim()).map((partName, index) => (
-                <Tooltip key={`${skill.id}-${index}`} label={`${partName} (${skill.proficiency}%)`} color="dark" withArrow>
+                <Tooltip key={`${skill.id}-${index}`} label={partName} color="dark" withArrow>
                     <Box
                         style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px', aspectRatio: '1/1', transition: 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)', cursor: 'default' }}
                         onMouseEnter={(e) => {
@@ -149,23 +154,27 @@ export default function SkillListIcons() {
 
             <Box style={{ flex: 1, overflow: 'hidden' }}>
                 <Stack gap="0.5rem">
-                {categories.map((cat, categoryIndex) => {
-                    const categorySkills = skills.filter(s => s.category === cat);
-                    const skillParts = categorySkills.flatMap(skill => skill.name.split('/').map(s => s.trim()));
-                    const shouldScroll = skillParts.length > 4;
+                    {categories.map((cat, categoryIndex) => {
+                        const categorySkills = skills.filter(s => s.category === cat);
+                        const skillParts = categorySkills.flatMap(skill =>
+                            skill.name.split('/').map(s => ({
+                                name: s.trim(),
+                            }))
+                        );
+                        const shouldScroll = skillParts.length > 4;
 
-                    return (
-                        <Box key={cat}>
-                            <Text fw={700} mb="xs" size="xs" style={{ letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--accent-color)', opacity: 0.9 }}>
-                                {cat}
-                            </Text>
-                            {shouldScroll ? 
-                                <ScrollingSkills skills={skillParts} category={cat} delay={categoryIndex * 2} /> : 
-                                <StaticSkills categorySkills={categorySkills} />
-                            }
-                        </Box>
-                    );
-                })}
+                        return (
+                            <Box key={cat}>
+                                <Text fw={700} mb="xs" size="xs" style={{ letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--accent-color)', opacity: 0.9 }}>
+                                    {cat}
+                                </Text>
+                                {shouldScroll ?
+                                    <ScrollingSkills skills={skillParts} category={cat} delay={categoryIndex * 2} /> :
+                                    <StaticSkills categorySkills={categorySkills} />
+                                }
+                            </Box>
+                        );
+                    })}
                 </Stack>
             </Box>
 
